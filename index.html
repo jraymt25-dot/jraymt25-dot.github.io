@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jace Ray — Mechanical Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1c1c1c;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0ede8;
+      --text-muted: #888880;
+      --text-dim: #555550;
+      --accent: #c8b89a;
+      --accent2: #7eb8a4;
+      --accent-glow: rgba(200,184,154,0.12);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+      opacity: 0.5;
+    }
+
+    .hero-inner { max-width: 900px; position: relative; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-bio {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #0d0d0d; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border-hover); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    section { padding: 6rem 3rem; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    #about {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-details { display: flex; flex-direction: column; gap: 2rem; }
+
+    .detail-block h3 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 2px;
+    }
+
+    #projects { background: var(--bg); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+
+    .project-card.featured {
+      border-color: rgba(200,184,154,0.25);
+      background: linear-gradient(135deg, var(--bg2) 0%, rgba(200,184,154,0.04) 100%);
+    }
+
+    .project-number { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.1em; }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .project-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; flex: 1; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    #experience {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      padding-top: 0.25rem;
+    }
+
+    .timeline-role { font-size: 1.05rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+    .timeline-company { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    .timeline-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; }
+
+    #contact { background: var(--bg); }
+
+    .contact-inner { max-width: 640px; }
+
+    .contact-inner p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); }
+    .contact-link-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.15rem; }
+    .contact-link-value { color: var(--text); }
+    .contact-arrow { color: var(--accent); font-size: 1.1rem; }
+
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.05em; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-inner > * { animation: fadeUp 0.7s ease both; }
+    .hero-eyebrow  { animation-delay: 0.1s; }
+    h1             { animation-delay: 0.25s; }
+    .hero-bio      { animation-delay: 0.4s; }
+    .hero-cta      { animation-delay: 0.55s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#hero">Jace Ray</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">// Mechanical Engineer · Aerospace · Manufacturing</p>
+      <h1>
+        Designed to be<br />
+        <em>built.</em>
+      </h1>
+      <p class="hero-bio">
+        Mechanical Engineering student at Grand Canyon University with an emphasis in Aerospace. I design things meant to actually be machined — functional, manufacturable, and built to last. Currently Manufacturing Lead for GCU Motorsports FSAE.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        <a href="Jace_Ray_Resume.pdf" class="btn btn-outline" target="_blank">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <p class="section-label">// 01 — About</p>
+      <h2>Who I am.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I grew up in Helena, MT spending my childhood building things — from Lego sets to functional toys cobbled together from scrap in my dad's garage. In middle school, a donated 3D printer changed everything. I became obsessed, working with faculty to start a 3D printing class and spending every afternoon designing in TinkerCAD and Onshape. My parents got me my first printer in 8th grade — a slow Anycubic i3 Mega — and I didn't care. I taught myself tolerancing, CAD, and slicer settings just by breaking things and starting over.
+          </p>
+          <p>
+            That obsession led me to Fusion 360, then SolidWorks, and eventually to GCU's engineering shops where I've learned to run the HAAS CNC, Trak mills and lathes, plasma cutter, Mitutoyo CMM, and more. I believe in <strong>functional art</strong> — that a part can be elegant and beautiful while doing exactly what it was designed to do. I've seen too many unmachineable designs come through the shop. Everything I design, I design to be built.
+          </p>
+          <p>
+            Outside of engineering I'm usually fishing, hiking, or playing soccer. I also enjoy reading — and a good game of cornhole never hurts.
+          </p>
+        </div>
+
+        <div class="about-details">
+          <div class="detail-block">
+            <h3>CAD / Design</h3>
+            <div class="tag-list">
+              <span class="tag">SolidWorks (CSWA)</span>
+              <span class="tag">Fusion 360</span>
+              <span class="tag">Onshape</span>
+              <span class="tag">AutoCAD</span>
+              <span class="tag">Autodesk Inventor</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Manufacturing & Fabrication</h3>
+            <div class="tag-list">
+              <span class="tag">CNC Milling (3-axis)</span>
+              <span class="tag">Manual Lathe</span>
+              <span class="tag">MIG Welding</span>
+              <span class="tag">TIG Welding</span>
+              <span class="tag">Plasma Cutting</span>
+              <span class="tag">3D Printing (FDM)</span>
+              <span class="tag">CAM Programming</span>
+              <span class="tag">CMM Inspection</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Programming & Analysis</h3>
+            <div class="tag-list">
+              <span class="tag">MATLAB</span>
+              <span class="tag">Excel VBA</span>
+              <span class="tag">C++ (Amateur)</span>
+              <span class="tag">ANSYS (Learning)</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Education</h3>
+            <div class="tag-list">
+              <span class="tag">B.S. Mechanical Engineering — GCU, 2024–Present</span>
+              <span class="tag">GPA 3.3 / 4.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">// 02 — Projects</p>
+      <h2>Things I've built.</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card featured">
+          <span class="project-number">01 — Featured</span>
+          <h3 class="project-title">FSAE Uprights & Spindles</h3>
+          <p class="project-desc">
+            Helped design the spindles for the hubs on GCU Motorsports' Formula SAE competition vehicle. Designed the CAM toolpaths for the uprights with mentorship, and machined several components myself. Focused on manufacturability — geometry that can actually come off a 3-axis mill.
+          </p>
+          <div class="project-meta">
+            <span class="tag">SolidWorks</span>
+            <span class="tag">Fusion 360 CAM</span>
+            <span class="tag">HAAS CNC</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/jraymt25-dot" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-number">02</span>
+          <h3 class="project-title">Excel Inventory Management System</h3>
+          <p class="project-desc">
+            Built a full inventory system at Pioneer Aerostructures using Excel, VBA, and a custom barcode workflow. Features a searchable database, part check-in/check-out, location tracking, and automated email alerts to the shop boss for parts needing repurchase. Designed for use by machinists, engineers, and technicians alike.
+          </p>
+          <div class="project-meta">
+            <span class="tag">Excel VBA</span>
+            <span class="tag">Conditional Formatting</span>
+            <span class="tag">Barcode System</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/jraymt25-dot" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-number">03</span>
+          <h3 class="project-title">Mini Electric Bike</h3>
+          <p class="project-desc">
+            Personal project — a compact electric bike built from scratch. Designed and fabricated key components, integrating mechanical design with electrical systems. An exercise in turning a concept into a rideable machine.
+          </p>
+          <div class="project-meta">
+            <span class="tag">Fabrication</span>
+            <span class="tag">Electrical Integration</span>
+            <span class="tag">CAD</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/jraymt25-dot" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-number">04</span>
+          <h3 class="project-title">Homemade SpaceMouse</h3>
+          <p class="project-desc">
+            Currently building a DIY 6-DOF input device for CAD navigation — a homemade alternative to a commercial SpaceMouse. Combines custom hardware, electronics, and firmware. A project born from equal parts frugality and curiosity.
+          </p>
+          <div class="project-meta">
+            <span class="tag">Electronics</span>
+            <span class="tag">Firmware</span>
+            <span class="tag">3D Printing</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/jraymt25-dot" target="_blank">In Progress ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-number">05</span>
+          <h3 class="project-title">Small-Scale AI Chatbot</h3>
+          <p class="project-desc">
+            Built a small-scale AI chatbot as a personal exploration into software and machine learning. Demonstrates a willingness to venture outside mechanical engineering and pick up new skills independently.
+          </p>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">NLP</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/jraymt25-dot" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">// 03 — Experience</p>
+      <h2>Where I've worked.</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2024 – Present</div>
+          <div>
+            <p class="timeline-role">Manufacturing Subteam Lead → Suspension Lead (2026–27)</p>
+            <p class="timeline-company">GCU Motorsports — FSAE · Phoenix, AZ</p>
+            <p class="timeline-desc">
+              Lead machining operations for GCU's Formula SAE competition vehicle. Helped design spindles, developed CAM for uprights, and machined multiple components. Engaged in donor communication, visited engineering firms and machine shops to collaborate on vehicle manufacturing. Transitioning to Suspension Lead for the 2026–27 season.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Jan 2025 – Present</div>
+          <div>
+            <p class="timeline-role">Shop Technician</p>
+            <p class="timeline-company">GCU Student Engineering · Phoenix, AZ</p>
+            <p class="timeline-desc">
+              Oversee safe operation of the engineering shop and train students on machinery including welding, laser engraving, and wood CNC. Collaborate with the College of Engineering on university projects and course requirements. Proficient on HAAS CNC, Trak mill and lathe, plasma cutter, Sharp manual mill, Mitutoyo CMM, and more.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Summer 2025</div>
+          <div>
+            <p class="timeline-role">Maintenance Technician</p>
+            <p class="timeline-company">Pioneer Aerostructures · Helena, MT</p>
+            <p class="timeline-desc">
+              Maintained SNK CNC machines — greasing joints, clearing chips, and performing spindle recalibration. Built a full Excel inventory management system with a custom barcode workflow and VBA automation, allowing machinists and engineers to track parts, check in/out inventory, and auto-generate repurchase alerts. Rewired a coolant evaporator to accommodate a secondary pump.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2024 – Present</div>
+          <div>
+            <p class="timeline-role">Volunteer Educator</p>
+            <p class="timeline-company">AWIM (A World In Motion) — SAE Program</p>
+            <p class="timeline-desc">
+              Collaborated with SAE to bring hands-on engineering to K–8 classrooms. Taught middle schoolers gear ratios and torque principles through toy car projects. Logged 100+ volunteer hours.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">// 04 — Contact</p>
+      <h2>Let's talk.</h2>
+
+      <div class="contact-inner">
+        <p>
+          I'm actively looking for an engineering internship or summer position — though honestly, I'd be just as happy scrubbing floors or cleaning machines if it means learning something real. If you have an opportunity or just want to talk shop, reach out.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:j.ray.mt25@gmail.com" class="contact-link">
+            <div>
+              <p class="contact-link-label">Email</p>
+              <p class="contact-link-value">j.ray.mt25@gmail.com</p>
+            </div>
+            <span class="contact-arrow">↗</span>
+          </a>
+
+          <a href="https://github.com/jraymt25-dot" target="_blank" class="contact-link">
+            <div>
+              <p class="contact-link-label">GitHub</p>
+              <p class="contact-link-value">github.com/jraymt25-dot</p>
+            </div>
+            <span class="contact-arrow">↗</span>
+          </a>
+
+          <a href="https://linkedin.com/in/jace-ray" target="_blank" class="contact-link">
+            <div>
+              <p class="contact-link-label">LinkedIn</p>
+              <p class="contact-link-value">linkedin.com/in/jace-ray</p>
+            </div>
+            <span class="contact-arrow">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Jace Ray — Built by hand.</p>
+    <p>j.ray.mt25@gmail.com</p>
+  </footer>
+
+</body>
+</html>

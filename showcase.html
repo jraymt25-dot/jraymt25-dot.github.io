@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Showcase — Jace Ray</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1c1c1c;
+      --bg4: #222;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.16);
+      --text: #f0ede8;
+      --text-muted: #888880;
+      --text-dim: #444440;
+      --accent: #c8b89a;
+      --accent2: #7eb8a4;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(13,13,13,0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-back {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* ── HEADER ── */
+    .page-header {
+      padding: 10rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 70% 80% at 30% 50%, black 20%, transparent 100%);
+      opacity: 0.4;
+    }
+
+    .header-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+
+    .header-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .page-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .page-header h1 em { font-style: italic; color: var(--accent); }
+
+    .header-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 3rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+    .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200,184,154,0.06); }
+
+    /* ── PROJECT GRID ── */
+    .projects-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 8rem;
+    }
+
+    .project-entry {
+      margin-bottom: 6rem;
+      padding-bottom: 6rem;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .project-entry:last-child { border-bottom: none; }
+
+    .project-entry.hidden { display: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* top meta row */
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-index {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .project-status {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    .status-complete { background: rgba(126,184,164,0.1); color: var(--accent2); border: 1px solid rgba(126,184,164,0.25); }
+    .status-progress { background: rgba(200,184,154,0.1); color: var(--accent); border: 1px solid rgba(200,184,154,0.25); }
+    .status-ongoing  { background: rgba(150,150,200,0.1); color: #a0a0d0; border: 1px solid rgba(150,150,200,0.2); }
+
+    .project-desc {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.25rem 0.65rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 2px;
+    }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    /* layout variants */
+    .gallery-1 { grid-template-columns: 1fr; }
+    .gallery-2 { grid-template-columns: 1fr 1fr; }
+    .gallery-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+    .gallery-3 .photo-slot:first-child { grid-row: span 2; }
+    .gallery-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+    .photo-slot {
+      position: relative;
+      background: var(--bg3);
+      overflow: hidden;
+      cursor: pointer;
+      min-height: 220px;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.3s ease;
+      filter: brightness(0.92);
+    }
+
+    .photo-slot:hover img {
+      transform: scale(1.03);
+      filter: brightness(1);
+    }
+
+    /* placeholder when no image uploaded */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--bg3);
+      border: 1px dashed rgba(255,255,255,0.1);
+    }
+
+    .placeholder-icon {
+      width: 36px;
+      height: 36px;
+      opacity: 0.2;
+    }
+
+    .placeholder-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* caption overlay on hover */
+    .photo-caption-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.78));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .photo-slot:hover .photo-caption-overlay { opacity: 1; }
+
+    .photo-caption-overlay p {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: rgba(240,237,232,0.9);
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    /* caption strip below gallery */
+    .gallery-captions {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+      margin-bottom: 2rem;
+    }
+
+    .caption-cell {
+      flex: 1;
+      background: var(--bg2);
+      padding: 0.6rem 0.85rem;
+    }
+
+    .caption-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.2rem;
+    }
+
+    .caption-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* project footer links */
+    .project-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .project-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 0.7; }
+    .project-link-muted { color: var(--text-dim); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1000px;
+      width: 100%;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.5rem;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-family: var(--mono);
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-header, .filter-bar, .projects-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .gallery-2, .gallery-3, .gallery-4 { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-3 .photo-slot:first-child { grid-row: auto; }
+      .gallery-captions { flex-direction: column; }
+      footer { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">Jace Ray</a>
+    <a class="nav-back" href="index.html">← Back to Portfolio</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="header-grid-bg"></div>
+    <div class="header-inner">
+      <p class="header-eyebrow">// Project Showcase</p>
+      <h1>Everything<br />I've <em>made.</em></h1>
+      <p class="header-sub">A visual archive of projects — from competition car components to personal builds. Click any photo to enlarge.</p>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="fsae">FSAE</button>
+    <button class="filter-btn" data-filter="machining">Machining</button>
+    <button class="filter-btn" data-filter="software">Software</button>
+    <button class="filter-btn" data-filter="personal">Personal Builds</button>
+    <button class="filter-btn" data-filter="electrical">Electrical</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PROJECTS — duplicate a .project-entry
+       block to add more
+  ════════════════════════════════════════ -->
+  <div class="projects-container">
+
+    <!-- ── PROJECT 1: FSAE Uprights & Spindles ── -->
+    <div class="project-entry" data-tags="fsae machining">
+      <div class="project-top">
+        <div>
+          <p class="project-index">01</p>
+          <h2 class="project-title">FSAE Uprights &amp; Spindles</h2>
+        </div>
+        <span class="project-status status-ongoing">Ongoing</span>
+      </div>
+
+      <p class="project-desc">
+        Helped design the spindles for the hubs on GCU Motorsports' Formula SAE competition vehicle. Developed CAM toolpaths for the uprights with mentorship and personally machined several components. Every geometry decision was made with the 3-axis HAAS in mind — no features that can't come off the machine.
+      </p>
+
+      <div class="project-tags">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Fusion 360 CAM</span>
+        <span class="tag">HAAS CNC</span>
+        <span class="tag">Aluminum</span>
+        <span class="tag">GD&T</span>
+      </div>
+
+      <!-- PHOTO GALLERY
+           To add real photos: replace the .photo-placeholder div inside each
+           .photo-slot with: <img src="your-photo.jpg" alt="description" />
+           Supported layouts: gallery-1, gallery-2, gallery-3, gallery-4
+      -->
+      <div class="gallery gallery-3">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <!-- REPLACE WITH: <img src="photos/fsae-upright-1.jpg" alt="Upright CAD model" /> -->
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Upright CAD model — caption appears on hover</p></div>
+        </div>
+
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Machined upright — add your caption here</p></div>
+        </div>
+
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Hub spindle assembly — add your caption here</p></div>
+        </div>
+      </div>
+
+      <!-- CAPTION STRIP — one cell per photo slot -->
+      <div class="gallery-captions">
+        <div class="caption-cell">
+          <p class="caption-num">01</p>
+          <p class="caption-text">Upright CAD model — describe what's shown here</p>
+        </div>
+        <div class="caption-cell">
+          <p class="caption-num">02</p>
+          <p class="caption-text">Machined upright fresh off the HAAS — describe what's shown</p>
+        </div>
+        <div class="caption-cell">
+          <p class="caption-num">03</p>
+          <p class="caption-text">Hub spindle assembly — describe what's shown here</p>
+        </div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/jraymt25-dot" class="project-link" target="_blank">GitHub ↗</a>
+        <a href="#" class="project-link project-link-muted">No live demo</a>
+      </div>
+    </div>
+
+
+    <!-- ── PROJECT 2: Excel Inventory System ── -->
+    <div class="project-entry" data-tags="software">
+      <div class="project-top">
+        <div>
+          <p class="project-index">02</p>
+          <h2 class="project-title">Excel Inventory Management System</h2>
+        </div>
+        <span class="project-status status-complete">Complete</span>
+      </div>
+
+      <p class="project-desc">
+        Built at Pioneer Aerostructures — a full inventory system in Excel using VBA and a custom barcode workflow. Any machinist, engineer, or technician can upload parts, search the database, check items in and out, track locations, and trigger automated email alerts for parts that need repurchasing. Designed to be used by people who are not computer experts.
+      </p>
+
+      <div class="project-tags">
+        <span class="tag">Excel VBA</span>
+        <span class="tag">Conditional Formatting</span>
+        <span class="tag">Barcode System</span>
+        <span class="tag">Database Design</span>
+        <span class="tag">Email Automation</span>
+      </div>
+
+      <div class="gallery gallery-2">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Main dashboard view — add your caption</p></div>
+        </div>
+
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Search & check-out UI — add your caption</p></div>
+        </div>
+      </div>
+
+      <div class="gallery-captions">
+        <div class="caption-cell">
+          <p class="caption-num">01</p>
+          <p class="caption-text">Main dashboard — describe what's visible</p>
+        </div>
+        <div class="caption-cell">
+          <p class="caption-num">02</p>
+          <p class="caption-text">Part search and check-out interface</p>
+        </div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/jraymt25-dot" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+
+
+    <!-- ── PROJECT 3: Mini Electric Bike ── -->
+    <div class="project-entry" data-tags="personal electrical machining">
+      <div class="project-top">
+        <div>
+          <p class="project-index">03</p>
+          <h2 class="project-title">Mini Electric Bike</h2>
+        </div>
+        <span class="project-status status-complete">Complete</span>
+      </div>
+
+      <p class="project-desc">
+        A compact electric bike designed and built from scratch. Integrated mechanical fabrication with electrical systems — motor selection, battery, and controller. An exercise in designing for real-world constraints: weight, clearance, and ridability.
+      </p>
+
+      <div class="project-tags">
+        <span class="tag">Fabrication</span>
+        <span class="tag">MIG Welding</span>
+        <span class="tag">Electrical Integration</span>
+        <span class="tag">Motor Control</span>
+        <span class="tag">CAD</span>
+      </div>
+
+      <div class="gallery gallery-4">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Frame — add your caption here</p></div>
+        </div>
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Drivetrain — add your caption here</p></div>
+        </div>
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Electrical — add your caption here</p></div>
+        </div>
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Finished bike — add your caption here</p></div>
+        </div>
+      </div>
+
+      <div class="gallery-captions">
+        <div class="caption-cell"><p class="caption-num">01</p><p class="caption-text">Frame construction — describe here</p></div>
+        <div class="caption-cell"><p class="caption-num">02</p><p class="caption-text">Drivetrain setup — describe here</p></div>
+        <div class="caption-cell"><p class="caption-num">03</p><p class="caption-text">Electrical wiring — describe here</p></div>
+        <div class="caption-cell"><p class="caption-num">04</p><p class="caption-text">Finished build — describe here</p></div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/jraymt25-dot" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+
+
+    <!-- ── PROJECT 4: Homemade SpaceMouse ── -->
+    <div class="project-entry" data-tags="personal electrical">
+      <div class="project-top">
+        <div>
+          <p class="project-index">04</p>
+          <h2 class="project-title">Homemade SpaceMouse</h2>
+        </div>
+        <span class="project-status status-progress">In Progress</span>
+      </div>
+
+      <p class="project-desc">
+        A DIY 6-DOF input device for 3D CAD navigation — a from-scratch alternative to the commercial SpaceMouse. Uses strain gauges or hall-effect sensors to detect motion across all six axes. Combines a 3D-printed housing, custom PCB, and firmware written for a microcontroller. Born from equal parts frustration at the price tag and curiosity about how they work.
+      </p>
+
+      <div class="project-tags">
+        <span class="tag">Electronics</span>
+        <span class="tag">Firmware</span>
+        <span class="tag">3D Printing</span>
+        <span class="tag">CAD</span>
+        <span class="tag">Sensors</span>
+      </div>
+
+      <div class="gallery gallery-2">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Housing prototype — add your caption</p></div>
+        </div>
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Photo</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Electronics — add your caption</p></div>
+        </div>
+      </div>
+
+      <div class="gallery-captions">
+        <div class="caption-cell"><p class="caption-num">01</p><p class="caption-text">3D printed housing prototype — describe here</p></div>
+        <div class="caption-cell"><p class="caption-num">02</p><p class="caption-text">Sensor and electronics layout — describe here</p></div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/jraymt25-dot" class="project-link" target="_blank">In Progress on GitHub ↗</a>
+      </div>
+    </div>
+
+
+    <!-- ── PROJECT 5: AI Chatbot ── -->
+    <div class="project-entry" data-tags="software personal">
+      <div class="project-top">
+        <div>
+          <p class="project-index">05</p>
+          <h2 class="project-title">Small-Scale AI Chatbot</h2>
+        </div>
+        <span class="project-status status-complete">Complete</span>
+      </div>
+
+      <p class="project-desc">
+        A small AI chatbot built as a personal exploration into software and machine learning. Demonstrates a willingness to learn well outside the mechanical engineering lane — picking up new tools independently and shipping something functional.
+      </p>
+
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Machine Learning</span>
+      </div>
+
+      <div class="gallery gallery-1">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <div class="photo-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span class="placeholder-label">Add Screenshot</span>
+          </div>
+          <div class="photo-caption-overlay"><p>Chatbot interface — add your caption</p></div>
+        </div>
+      </div>
+
+      <div class="gallery-captions">
+        <div class="caption-cell"><p class="caption-num">01</p><p class="caption-text">Chatbot in action — describe what's shown</p></div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/jraymt25-dot" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!--
+    ═══════════════════════════════════════
+    ADD A NEW PROJECT — copy this block:
+
+    <div class="project-entry" data-tags="TAG1 TAG2">
+      <div class="project-top">
+        <div>
+          <p class="project-index">06</p>
+          <h2 class="project-title">Project Name</h2>
+        </div>
+        <span class="project-status status-complete">Complete</span>
+      </div>
+
+      <p class="project-desc">Your description here.</p>
+
+      <div class="project-tags">
+        <span class="tag">Tag 1</span>
+      </div>
+
+      <div class="gallery gallery-2">
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <img src="photos/your-photo.jpg" alt="caption" />
+          <div class="photo-caption-overlay"><p>Caption on hover</p></div>
+        </div>
+        <div class="photo-slot" onclick="openLightbox(this)">
+          <img src="photos/your-photo-2.jpg" alt="caption" />
+          <div class="photo-caption-overlay"><p>Caption on hover</p></div>
+        </div>
+      </div>
+
+      <div class="gallery-captions">
+        <div class="caption-cell"><p class="caption-num">01</p><p class="caption-text">Caption 1</p></div>
+        <div class="caption-cell"><p class="caption-num">02</p><p class="caption-text">Caption 2</p></div>
+      </div>
+
+      <div class="project-links">
+        <a href="#" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+    ═══════════════════════════════════════
+    -->
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()">✕ close</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Jace Ray</p>
+    <p><a href="index.html" style="color: var(--accent); text-decoration: none;">← Back to Portfolio</a></p>
+  </footer>
+
+  <script>
+    // ── FILTER ──
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-entry').forEach(entry => {
+          const tags = entry.dataset.tags || '';
+          if (filter === 'all' || tags.split(' ').includes(filter)) {
+            entry.classList.remove('hidden');
+          } else {
+            entry.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ── LIGHTBOX ──
+    function openLightbox(slot) {
+      const img = slot.querySelector('img');
+      if (!img) return; // no image uploaded yet
+      const caption = slot.querySelector('.photo-caption-overlay p');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : '';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')}); });
+  </script>
+
+</body>
+</html>
